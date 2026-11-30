@@ -31,7 +31,7 @@ async function call(path, method = 'GET', body) {
 }
 
 // POST: {groupName, members}
-export async function createGroup({ groupName, members }) {
+export async function createGroup(groupName, members) {
     const data = await call('groups', 'POST', { groupName, members });
     return data;
 }
