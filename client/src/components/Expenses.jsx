@@ -53,10 +53,10 @@ export default function Expenses() {
     return (
         <>
             <h1>Expenses</h1>
-            {data && data.length > 0 ? (
+            {data.length > 0 ? (
                 <ul>{getExpenseElements()}</ul>
             ) : (
-                <p>No Expenses to Show</p>
+                <p>No Expense to Show</p>
             )}
         </>
     );
