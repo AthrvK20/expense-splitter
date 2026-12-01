@@ -1,4 +1,4 @@
-import { useParams, useOutlet, Outlet } from 'react-router';
+import { useParams, Outlet } from 'react-router';
 import { useState, useEffect } from 'react';
 import { getGroup } from '../api';
 import ShowError from './ShowError';
@@ -38,7 +38,6 @@ export default function GroupDetails() {
         };
     }, [groupId]);
 
-    console.log(pageLoaded);
     if (!pageLoaded)
         return (
             <div>
@@ -56,10 +55,12 @@ export default function GroupDetails() {
             <div>
                 <h1>This is Groups Page</h1>
                 <p>Your Group Id: {groupId}</p>
-                <p>{group.groupName}</p>
+                <p>Your Group Name: {group.groupName}</p>
             </div>
 
             {error && <ShowError errorMessage={error} />}
+
+            <Outlet context={{ groupId: groupId, members: group.members }} />
         </>
     );
 }
