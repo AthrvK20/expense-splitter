@@ -1,7 +1,7 @@
 export default function ShowError({ errorMessage }) {
     return (
         <>
-            <h1>An Error Has Occured</h1>
+            <h2>An Error Has Occured</h2>
             <p>{errorMessage}</p>
         </>
     );
