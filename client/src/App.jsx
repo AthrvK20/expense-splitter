@@ -3,6 +3,7 @@ import Home from './components/Home';
 import GroupDetails from './components/GroupDetails';
 import NotFoundPage from './components/NotFoundPage';
 import Expenses from './components/Expenses';
+import Balances from './components/Balances';
 
 export default function App() {
     return (
@@ -10,7 +11,8 @@ export default function App() {
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/g/:groupId" element={<GroupDetails />}>
-                    <Route index element={< Expenses />} />
+                    <Route index element={<Expenses />} />
+                    <Route path="balances" element={<Balances />} />
                 </Route>
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
