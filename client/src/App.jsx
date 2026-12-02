@@ -4,6 +4,7 @@ import GroupDetails from './components/GroupDetails';
 import NotFoundPage from './components/NotFoundPage';
 import Expenses from './components/Expenses';
 import Balances from './components/Balances';
+import AddExpense from './components/AddExpense';
 
 export default function App() {
     return (
@@ -13,6 +14,7 @@ export default function App() {
                 <Route path="/g/:groupId" element={<GroupDetails />}>
                     <Route index element={<Expenses />} />
                     <Route path="balances" element={<Balances />} />
+                    <Route path='add-expense' element={<AddExpense />}/>
                 </Route>
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
