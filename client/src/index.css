@@ -1,4 +1,7 @@
-
+* {
+    background-color: #333;
+    color: #fff;
+}
 
 .balanceTable {
     margin: 10px auto;
