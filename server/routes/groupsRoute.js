@@ -149,7 +149,7 @@ router.post('/:groupId/expenses', async (req, res) => {
         return res.status(500).json({ error: 'Error: Internal Server Error' });
     }
 
-    res.status(201).json(newGroup.expenses);
+    res.status(201).json({ok: true});
 });
 
 router.delete('/:groupId/expenses/:eid', async (req, res) => {
