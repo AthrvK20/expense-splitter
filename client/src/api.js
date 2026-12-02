@@ -51,7 +51,7 @@ export async function getExpenses(groupId) {
 // POST: {paidBy, amountPaise, description, date}
 export async function addExpense(
     groupId,
-    { paidBy, amountPaise, description, date },
+    { paidBy, amountPaise, description= undefined, date= undefined },
 ) {
     const res = await call(`groups/${groupId}/expenses`, 'POST', {
         paidBy,
