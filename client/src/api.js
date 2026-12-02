@@ -53,14 +53,14 @@ export async function addExpense(
     groupId,
     { paidBy, amountPaise, description, date },
 ) {
-    const data = await call(`groups/${groupId}/expenses`, 'POST', {
+    const res = await call(`groups/${groupId}/expenses`, 'POST', {
         paidBy,
         amountPaise,
         description,
         date,
     });
 
-    return data;
+    return res;
 }
 
 // PATCH: {updates only the sent fields}
