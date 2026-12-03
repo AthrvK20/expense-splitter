@@ -40,8 +40,9 @@ export default function Expenses() {
             await deleteExpense(groupId, expenseId);
         } catch (err) {
             alert(err.message);
+        } finally {
+            setDeleteClicked(false);
         }
-        setDeleteClicked(false);
         refetch();
     }
 
