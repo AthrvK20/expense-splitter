@@ -31,9 +31,10 @@ export default function Expenses() {
         const result = confirm('Do you want to delete? It"s irreversible!');
 
         if (!result) {
-            setDeleteClicked(false);
             return;
         }
+
+        setDeleteClicked(true);
 
         try {
             await deleteExpense(groupId, expenseId);
@@ -62,7 +63,6 @@ export default function Expenses() {
                     {formattedDate}.
                     <button
                         onClick={() => {
-                            setDeleteClicked(true);
                             delExpense(d._id);
                         }}
                         disabled={deleteClicked}
