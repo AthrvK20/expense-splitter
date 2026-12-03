@@ -3,6 +3,11 @@ export default function useGetData(groupId, getFunction) {
     const [data, setData] = useState();
     const [error, setError] = useState();
     const [pageLoaded, setPageLoaded] = useState(false);
+    const [count, setCount] = useState(0);
+
+    function refetch() {
+        setCount((c) => c + 1);
+    }
 
     useEffect(() => {
         setData();
@@ -28,7 +33,7 @@ export default function useGetData(groupId, getFunction) {
         return () => {
             isCurrent = false;
         };
-    }, [groupId, getFunction]);
+    }, [groupId, getFunction, count]);
 
-    return { data: data, error: error, pageLoaded: pageLoaded };
+    return { data: data, error: error, pageLoaded: pageLoaded, refetch: refetch };
 }
