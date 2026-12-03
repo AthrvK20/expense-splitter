@@ -3,11 +3,18 @@ import { useOutletContext, useSearchParams } from 'react-router';
 import { getExpenses } from '../api';
 import FetchingPage from './FetchingPage';
 import ShowError from './ShowError';
+import { deleteExpense } from '../api';
+import { useState } from 'react';
 
 export default function Expenses() {
     const { groupId, members } = useOutletContext();
 
-    const { data, error, pageLoaded } = useGetData(groupId, getExpenses);
+    const [deleteClicked, setDeleteClicked] = useState(false);
+
+    const { data, error, pageLoaded, refetch } = useGetData(
+        groupId,
+        getExpenses,
+    );
 
     const [searchParams, setSearchParams] = useSearchParams();
     const paidBy = searchParams.get('paidBy');
@@ -19,6 +26,23 @@ export default function Expenses() {
                   return d.paidBy === paidBy;
               })
             : data);
+
+    async function delExpense(expenseId) {
+        const result = confirm('Do you want to delete? It"s irreversible!');
+
+        if (!result) {
+            setDeleteClicked(false);
+            return;
+        }
+
+        try {
+            await deleteExpense(groupId, expenseId);
+        } catch (err) {
+            alert(err.message);
+        }
+        setDeleteClicked(false);
+        refetch();
+    }
 
     function getExpenseElements() {
         const expenseElements = visibleExpenses.map((d) => {
@@ -36,6 +60,15 @@ export default function Expenses() {
                     &#8377;{(d.amountPaise / 100).toFixed(2)} was paid by{' '}
                     {d.paidBy} {d.description && `for ${d.description}`} on{' '}
                     {formattedDate}.
+                    <button
+                        onClick={() => {
+                            setDeleteClicked(true);
+                            delExpense(d._id);
+                        }}
+                        disabled={deleteClicked}
+                    >
+                        Delete Expense
+                    </button>
                 </li>
             );
         });
