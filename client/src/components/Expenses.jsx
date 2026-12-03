@@ -1,16 +1,27 @@
 import useGetData from '../hooks/useGetData';
-import { useOutletContext } from 'react-router';
+import { useOutletContext, useSearchParams } from 'react-router';
 import { getExpenses } from '../api';
 import FetchingPage from './FetchingPage';
 import ShowError from './ShowError';
 
 export default function Expenses() {
-    const { groupId } = useOutletContext();
+    const { groupId, members } = useOutletContext();
 
     const { data, error, pageLoaded } = useGetData(groupId, getExpenses);
 
+    const [searchParams, setSearchParams] = useSearchParams();
+    const paidBy = searchParams.get('paidBy');
+
+    const visibleExpenses =
+        data &&
+        (paidBy
+            ? data.filter((d) => {
+                  return d.paidBy === paidBy;
+              })
+            : data);
+
     function getExpenseElements() {
-        const expenseElements = data.map((d) => {
+        const expenseElements = visibleExpenses.map((d) => {
             const formattedDate = new Intl.DateTimeFormat('en-IN', {
                 day: '2-digit',
                 month: '2-digit',
@@ -32,6 +43,25 @@ export default function Expenses() {
         return expenseElements;
     }
 
+    function createSortByOptions() {
+        return members.map((m) => {
+            return (
+                <option value={m} key={m}>
+                    {m}
+                </option>
+            );
+        });
+    }
+
+    function setFilter(e) {
+        const params = new URLSearchParams(searchParams);
+
+        if (e.target.value === 'all-members') params.delete('paidBy');
+        else params.set('paidBy', e.target.value);
+
+        setSearchParams(params);
+    }
+
     if (!pageLoaded) {
         return (
             <>
@@ -50,13 +80,39 @@ export default function Expenses() {
         );
     }
 
+    if (paidBy && !members.includes(paidBy)) {
+        return (
+            <>
+                <h1>Expenses</h1>
+                <ShowError errorMessage={'Member Error: Invalid Member'} />
+            </>
+        );
+    }
+
     return (
         <>
             <h1>Expenses</h1>
-            {data.length > 0 ? (
+
+            {data.length > 0 && (
+                <label>
+                    Filter by payers:{' '}
+                    <select
+                        name="paidBy"
+                        onChange={setFilter}
+                        value={paidBy ? paidBy : 'all-members'}
+                    >
+                        <option value="all-members">Everyone</option>
+                        {createSortByOptions()}
+                    </select>
+                </label>
+            )}
+
+            {data.length === 0 ? (
+                <p>No Group Expenses To Show</p>
+            ) : visibleExpenses.length > 0 ? (
                 <ul>{getExpenseElements()}</ul>
             ) : (
-                <p>No Expense to Show</p>
+                <p>No Expenses paid by {paidBy}</p>
             )}
         </>
     );
