@@ -23,6 +23,18 @@ export default function AddExpense() {
 
     function handleFormSubmit(e) {
         e.preventDefault();
+
+        const amt = Number(amountText);
+
+        if (Number.isNaN(amt)) {
+            return setError('Amount Error: Please Enter a valid amount');
+        }
+        if (amt < 0.01) {
+            return setError(
+                'Amount Error: Please Enter an amount of at least 0.01',
+            );
+        }
+
         setFormSubmitClicked(true);
 
         const expense = amountText
