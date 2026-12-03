@@ -1,4 +1,4 @@
-import { useParams, Outlet } from 'react-router';
+import { useParams, Outlet, useNavigate } from 'react-router';
 import { useState, useEffect } from 'react';
 import { getGroup } from '../api';
 import ShowError from './ShowError';
@@ -10,6 +10,8 @@ export default function GroupDetails() {
 
     const params = useParams();
     const { groupId } = params;
+
+    const navigate = useNavigate();
 
     useEffect(() => {
         setGroup();
@@ -59,6 +61,30 @@ export default function GroupDetails() {
             </div>
 
             {error && <ShowError errorMessage={error} />}
+
+            <div>
+                <button
+                    onClick={() => {
+                        navigate(`/g/${groupId}`);
+                    }}
+                >
+                    Expenses
+                </button>
+                <button
+                    onClick={() => {
+                        navigate(`/g/${groupId}/balances`);
+                    }}
+                >
+                    Balances
+                </button>
+                <button
+                    onClick={() => {
+                        navigate(`/g/${groupId}/add-expense`);
+                    }}
+                >
+                    Add Expense
+                </button>
+            </div>
 
             <Outlet context={{ groupId: groupId, members: group.members }} />
         </>
