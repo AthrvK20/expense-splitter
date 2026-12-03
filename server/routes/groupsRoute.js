@@ -37,7 +37,7 @@ router.post('/', async (req, res) => {
             groupName: validatedData.groupName,
             members: validatedData.members,
         });
-        return res.status(201).json({groupId: group.groupId});
+        return res.status(201).json({ groupId: group.groupId });
     } catch (error) {
         if (error instanceof CustomError || error.name === 'ValidationError') {
             return res.status(400).json({
@@ -149,7 +149,7 @@ router.post('/:groupId/expenses', async (req, res) => {
         return res.status(500).json({ error: 'Error: Internal Server Error' });
     }
 
-    res.status(201).json({ok: true});
+    res.status(201).json({ ok: true });
 });
 
 router.delete('/:groupId/expenses/:eid', async (req, res) => {
@@ -189,7 +189,7 @@ router.delete('/:groupId/expenses/:eid', async (req, res) => {
         console.error(error.message, error.name);
         return res.status(500).json({ error: 'Error: Internal Server Error' });
     }
-    return res.status(200).json(group.expenses);
+    return res.status(200).json({ ok: true });
 });
 
 router.patch('/:groupId/expenses/:eid', async (req, res) => {
