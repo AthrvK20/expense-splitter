@@ -1,17 +1,19 @@
-import { useState } from "react";
-import ShowError from "./ShowError";
+import { useState } from 'react';
+import ShowError from './ShowError';
 
 export default function ExpenseForm({
     members,
     errorObj,
-    formDataObj,
+    initialData,
     formSubmitClickedObj,
     submitFunc,
 }) {
     const [amountText, setAmountText] = useState('');
 
+    const [formData, setFormData] = useState(initialData ?? {});
+
     const { error, setError } = errorObj;
-    const { formData, setFormData } = formDataObj;
+
     const { formSubmitClicked, setFormSubmitClicked } = formSubmitClickedObj;
 
     function createPaidByOptions() {

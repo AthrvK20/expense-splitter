@@ -5,10 +5,11 @@ import ExpenseForm from './ExpenseForm';
 
 export default function AddExpense() {
     const { groupId, members } = useOutletContext();
-    const [formData, setFormData] = useState({});
     const [error, setError] = useState();
     const [formSubmitClicked, setFormSubmitClicked] = useState(false);
     const navigate = useNavigate();
+
+    // const initialData = {} // for reference
 
     function uploadExpense(expense) {
         setError();
@@ -32,8 +33,7 @@ export default function AddExpense() {
             <h1>Add Expense</h1>
             <ExpenseForm
                 members={members}
-                errorObj={{ error, setError }}
-                formDataObj={{ formData, setFormData }}
+                errorObj={{ error, setError }}                
                 formSubmitClickedObj={{
                     formSubmitClicked,
                     setFormSubmitClicked,
