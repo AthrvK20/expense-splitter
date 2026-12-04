@@ -9,8 +9,6 @@ export default function AddExpense() {
     const [formSubmitClicked, setFormSubmitClicked] = useState(false);
     const navigate = useNavigate();
 
-    // const initialData = {} // for reference
-
     function uploadExpense(expense) {
         setError();
 

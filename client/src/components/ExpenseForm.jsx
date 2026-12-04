@@ -8,7 +8,7 @@ export default function ExpenseForm({
     formSubmitClickedObj,
     submitFunc,
 }) {
-    const [amountText, setAmountText] = useState('');
+    const [amountText, setAmountText] = useState(initialData?.amountText ?? '');
 
     const [formData, setFormData] = useState(initialData ?? {});
 
