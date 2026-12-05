@@ -1,10 +1,11 @@
 import useGetData from '../hooks/useGetData';
 import { useOutletContext, useSearchParams } from 'react-router';
-import { getExpenses } from '../api';
+import { getExpenses, updateExpense } from '../api';
 import FetchingPage from './FetchingPage';
 import ShowError from './ShowError';
 import { deleteExpense } from '../api';
 import { useState } from 'react';
+import ExpenseForm from './ExpenseForm';
 
 export default function Expenses() {
     const { groupId, members } = useOutletContext();
@@ -18,6 +19,11 @@ export default function Expenses() {
 
     const [searchParams, setSearchParams] = useSearchParams();
     const paidBy = searchParams.get('paidBy');
+
+    const [showFormExpId, setShowFormExpId] = useState();
+    const [editSubmitClicked, setEditSubmitClicked] = useState(false);
+
+    const [err, setErr] = useState();
 
     const visibleExpenses =
         data &&
@@ -46,6 +52,17 @@ export default function Expenses() {
         refetch();
     }
 
+    async function editExpense(expense) {
+        try {
+            await updateExpense(groupId, showFormExpId, expense);
+            setShowFormExpId();
+            refetch();
+        } catch (error_error) {
+            setErr(error_error.message);
+        }
+        setEditSubmitClicked(false);
+    }
+
     function getExpenseElements() {
         const expenseElements = visibleExpenses.map((d) => {
             const formattedDate = new Intl.DateTimeFormat('en-IN', {
@@ -56,6 +73,10 @@ export default function Expenses() {
                 minute: '2-digit',
                 hour12: true,
             }).format(new Date(d.date));
+
+            const dateForInput = new Intl.DateTimeFormat('en-CA').format(
+                new Date(d.date),
+            );
 
             return (
                 <li key={d._id}>
@@ -70,6 +91,34 @@ export default function Expenses() {
                     >
                         Delete Expense
                     </button>
+                    <button
+                        onClick={() => {
+                            setShowFormExpId(d._id);
+                            setErr();
+                        }}
+                    >
+                        Edit Expense
+                    </button>
+                    {d._id === showFormExpId && (
+                        <ExpenseForm
+                            members={members}
+                            errorObj={{ error: err, setError: setErr }}
+                            initialData={{
+                                paidBy: d.paidBy,
+                                amountText: String(
+                                    (d.amountPaise / 100).toFixed(2),
+                                ),
+                                description: d.description,
+                                date: dateForInput,
+                            }}
+                            formSubmitClickedObj={{
+                                formSubmitClicked: editSubmitClicked,
+                                setFormSubmitClicked: setEditSubmitClicked,
+                            }}
+                            cancelForm={() => setShowFormExpId()}
+                            submitFunc={editExpense}
+                        />
+                    )}
                 </li>
             );
         });

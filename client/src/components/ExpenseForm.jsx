@@ -6,6 +6,7 @@ export default function ExpenseForm({
     errorObj,
     initialData,
     formSubmitClickedObj,
+    cancelForm,
     submitFunc,
 }) {
     const [amountText, setAmountText] = useState(initialData?.amountText ?? '');
@@ -46,7 +47,11 @@ export default function ExpenseForm({
             ? { ...formData, amountPaise: Math.round(Number(amountText) * 100) }
             : formData;
 
-        submitFunc(expense);
+        const { amountText: _, ...toSendExpense } = expense;
+        if (initialData && toSendExpense.date === initialData.date) {
+            delete toSendExpense.date;
+        }
+        submitFunc(toSendExpense);
     }
 
     return (
@@ -58,14 +63,14 @@ export default function ExpenseForm({
                     <select
                         name="paidBy"
                         required
-                        value={formData.paidBy ?? ''}
+                        value={formData?.paidBy ?? ''}
                         title="Select A Member"
                         onChange={(e) => {
                             setFormData((prev) => {
-                                if (!e.target.value) {
-                                    const { paidBy, ...rest } = prev;
-                                    return rest;
-                                }
+                                // if (!e.target.value) {
+                                //     const { paidBy, ...rest } = prev;
+                                //     return rest;
+                                // }
                                 return {
                                     ...prev,
                                     paidBy: e.target.value,
@@ -110,15 +115,10 @@ export default function ExpenseForm({
                     <textarea
                         name="description"
                         rows="2"
-                        value={formData.description ?? ''}
+                        value={formData?.description ?? ''}
                         placeholder="For Bedroom"
                         onChange={(e) => {
                             setFormData((prev) => {
-                                if (!e.target.value) {
-                                    const { description, ...rest } = prev;
-                                    return rest;
-                                }
-
                                 return {
                                     ...prev,
                                     description: e.target.value,
@@ -135,7 +135,7 @@ export default function ExpenseForm({
                     <input
                         type="date"
                         name="date"
-                        value={formData.date ?? ''}
+                        value={formData?.date ?? ''}
                         onChange={(e) => {
                             setFormData((prev) => {
                                 if (!e.target.value) {
@@ -156,6 +156,18 @@ export default function ExpenseForm({
                 <button type="submit" disabled={formSubmitClicked}>
                     Submit
                 </button>
+
+                {cancelForm && (
+                    <button
+                        type="button"
+                        onClick={() => {
+                            cancelForm();
+                            setError();
+                        }}
+                    >
+                        Cancel
+                    </button>
+                )}
             </form>
         </>
     );
