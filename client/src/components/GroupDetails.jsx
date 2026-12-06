@@ -1,4 +1,4 @@
-import { useParams, Outlet, useNavigate } from 'react-router';
+import { useParams, Outlet, NavLink } from 'react-router';
 import { useState, useEffect } from 'react';
 import { getGroup } from '../api';
 import ShowError from './ShowError';
@@ -10,9 +10,7 @@ export default function GroupDetails() {
     const [error, setError] = useState();
 
     const params = useParams();
-    const { groupId } = params;
-
-    const navigate = useNavigate();
+    const groupId = params.groupId.toLowerCase();
 
     useEffect(() => {
         setGroup();
@@ -41,12 +39,13 @@ export default function GroupDetails() {
         };
     }, [groupId]);
 
-    if (!pageLoaded)
+    if (!pageLoaded || (group && group.groupId !== groupId)) {
         return (
             <div>
                 <p>Fetching Group Info...</p>
             </div>
         );
+    }
 
     if (pageLoaded && !group) {
         return <ShowError errorMessage={error} />;
@@ -61,37 +60,18 @@ export default function GroupDetails() {
                     {
                         <CopyButton
                             textToCopy={`${window.location.origin}/g/${groupId}`}
-                            setError={setError}
                         />
                     }
                 </p>
                 <p>Your Group Name: {group.groupName}</p>
             </div>
 
-            {error && <ShowError errorMessage={error} />}
-
             <div>
-                <button
-                    onClick={() => {
-                        navigate(`/g/${groupId}`);
-                    }}
-                >
+                <NavLink to={`/g/${groupId}`} end>
                     Expenses
-                </button>
-                <button
-                    onClick={() => {
-                        navigate(`/g/${groupId}/balances`);
-                    }}
-                >
-                    Balances
-                </button>
-                <button
-                    onClick={() => {
-                        navigate(`/g/${groupId}/add-expense`);
-                    }}
-                >
-                    Add Expense
-                </button>
+                </NavLink>
+                <NavLink to={`/g/${groupId}/balances`}>Balances</NavLink>
+                <NavLink to={`/g/${groupId}/add-expense`}>Add Expense</NavLink>
             </div>
 
             <Outlet context={{ groupId: groupId, members: group.members }} />
