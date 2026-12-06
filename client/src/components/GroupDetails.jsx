@@ -2,6 +2,7 @@ import { useParams, Outlet, useNavigate } from 'react-router';
 import { useState, useEffect } from 'react';
 import { getGroup } from '../api';
 import ShowError from './ShowError';
+import CopyButton from './CopyButton';
 
 export default function GroupDetails() {
     const [pageLoaded, setPageLoaded] = useState(false);
@@ -44,7 +45,6 @@ export default function GroupDetails() {
         return (
             <div>
                 <p>Fetching Group Info...</p>
-                {/* {error && <ShowError errorMessage={error} />} */}
             </div>
         );
 
@@ -56,7 +56,15 @@ export default function GroupDetails() {
         <>
             <div>
                 <h1>This is Groups Page</h1>
-                <p>Your Group Id: {groupId}</p>
+                <p>
+                    Your Group Id: {groupId}{' '}
+                    {
+                        <CopyButton
+                            textToCopy={`${window.location.origin}/g/${groupId}`}
+                            setError={setError}
+                        />
+                    }
+                </p>
                 <p>Your Group Name: {group.groupName}</p>
             </div>
 
