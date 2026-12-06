@@ -7,8 +7,13 @@
     margin: 10px auto;
     border-collapse: collapse;
 
-    th, td {
+    th,
+    td {
         padding: 0.6em;
         border: 1px solid #333;
     }
+}
+
+.active {
+    text-decoration: none;
 }
