@@ -12,7 +12,7 @@ export default function NavigateToGroup() {
         setError();
 
         const formData = new FormData(e.target);
-        const url = formData.get('url')?.trim();
+        const url = formData.get('url')?.trim().toLowerCase();
 
         const uuidV4Regex =
             /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
