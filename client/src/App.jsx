@@ -5,10 +5,13 @@ import NotFoundPage from './components/NotFoundPage';
 import Expenses from './components/Expenses';
 import Balances from './components/Balances';
 import AddExpense from './components/AddExpense';
+import NavigateToGroup from './components/NavigateToGroup';
 
 export default function App() {
     return (
         <>
+            <NavigateToGroup />
+
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/g/:groupId" element={<GroupDetails />}>
