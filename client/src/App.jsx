@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router';
+import { Routes, Route, Navigate } from 'react-router';
 import Home from './components/Home';
 import GroupDetails from './components/GroupDetails';
 import NotFoundPage from './components/NotFoundPage';
@@ -16,8 +16,16 @@ export default function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/g/:groupId" element={<GroupDetails />}>
                     <Route index element={<Expenses />} />
+                    <Route
+                        path="expenses"
+                        element={<Navigate to=".." replace />}
+                    />
+                    <Route
+                        path="expense"
+                        element={<Navigate to=".." replace />}
+                    />
                     <Route path="balances" element={<Balances />} />
-                    <Route path='add-expense' element={<AddExpense />}/>
+                    <Route path="add-expense" element={<AddExpense />} />
                 </Route>
                 <Route path="*" element={<NotFoundPage />} />
             </Routes>
