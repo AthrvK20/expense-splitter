@@ -67,10 +67,6 @@ export default function ExpenseForm({
                         title="Select A Member"
                         onChange={(e) => {
                             setFormData((prev) => {
-                                // if (!e.target.value) {
-                                //     const { paidBy, ...rest } = prev;
-                                //     return rest;
-                                // }
                                 return {
                                     ...prev,
                                     paidBy: e.target.value,
