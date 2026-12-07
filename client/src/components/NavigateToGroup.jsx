@@ -50,20 +50,20 @@ export default function NavigateToGroup() {
         <>
             {error && <ShowError errorMessage={error} />}
             <form onSubmit={handleURL}>
-                <label>
-                    Looking for other Group? Enter the ID or Paste the Link:{' '}
+                <label className="navigate-to-group-input">
+                    <span>
+                        Looking for other Group? Enter the ID or Paste the
+                        Link:{' '}
+                    </span>
                     <input
                         type="text"
                         placeholder="414019a2-b7b7-4ce5-89e0-4659a7cf82e3"
                         name="url"
-                        style={{
-                            minWidth: '255px',
-                            maxWidth: '90%',
-                            fieldSizing: 'content',
-                        }}
                     />
-                    <button type="submit">Navigate</button>
                 </label>
+                <div className="navigate-to-group-button">
+                    <button type="submit">Navigate</button>
+                </div>
             </form>
         </>
     );

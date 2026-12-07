@@ -10,7 +10,9 @@ import NavigateToGroup from './components/NavigateToGroup';
 export default function App() {
     return (
         <>
-            <NavigateToGroup />
+            <div className='navigate-to-group'>
+                <NavigateToGroup />
+            </div>
 
             <Routes>
                 <Route path="/" element={<Home />} />

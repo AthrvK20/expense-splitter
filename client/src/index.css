@@ -40,6 +40,11 @@
     display: flex;
     justify-content: center;
     align-items: center;
+
+    input, textarea {
+        background-color: var(--input-box-color);
+        width: 100%;
+    }
 }
 
 .home-page-form {
@@ -67,15 +72,58 @@
         border: 2px solid coral;
         padding: 5px;
         margin: 5px;
-        width: 100%;
+        width: 98%;
         height: 50px;
         background-color: var(--button-color);
         font-weight: bold;
     }
 }
 
-input,
-textarea {
-    background-color: var(--input-box-color);
-    width: 100%;
+/* Top Navigate To Group Form */
+.navigate-to-group {
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+    margin: 10px;
+    border: 2px solid var(--text-line-color);
+    max-width: 100%;
+
+    form {
+        width: 100%;
+    }
+
+    .navigate-to-group-input {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 10px 40px 5px 40px;
+        flex: 1;
+        min-width: 0;
+
+        span {
+            padding: 5px 5px 0px 0px;
+        }
+    }
+
+    .navigate-to-group-button {
+        display: flex;
+        justify-content: center;
+        padding: 5px 0px 10px 0px;
+    }
+
+    button {
+        border: 2px solid coral;
+        margin: 5px;
+        min-width: 150px;
+        height: 45px;
+        background-color: var(--button-color);
+        font-weight: bold;
+    }
+
+    input {
+        background-color: var(--input-box-color);
+        margin-top: 10px;
+        height: 30px;
+        max-width: 100%;
+        flex: 1 1 250px;
+    }
 }
