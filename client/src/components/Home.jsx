@@ -18,7 +18,6 @@ export default function Home() {
         setButtonActive(false);
         setError('');
 
-
         let groupName;
         let members;
         let groupId;
@@ -40,48 +39,57 @@ export default function Home() {
 
     return (
         <>
-            <form onSubmit={handleCreateGroup}>
-                <label>
-                    Enter Group Name:
-                    <input
-                        type="text"
-                        name="groupName"
-                        placeholder="The Goated Spenders"
-                        onChange={(e) =>
-                            setGroupDetails((prev) => {
-                                return {
-                                    ...prev,
-                                    groupName: e.target.value,
-                                };
-                            })
-                        }
-                        value={groupDetails.groupName}
-                    />
-                </label>
-                <br />
-                <label style={{ display: 'flex' }}>
-                    Enter Members:
-                    <textarea
-                        name="members"
-                        rows="4"
-                        placeholder={`Atharva\nBhavana`}
-                        onChange={(e) =>
-                            setGroupDetails((prev) => {
-                                return {
-                                    ...prev,
-                                    members: e.target.value,
-                                };
-                            })
-                        }
-                        value={groupDetails.members}
-                    ></textarea>
-                </label>
-                <br />
-                <button type="submit" disabled={!buttonActive}>
-                    Submit
-                </button>
-            </form>
-            {error && <ShowError errorMessage={error} />}
+            <div className="home-page">
+                <form onSubmit={handleCreateGroup} className="home-page-form">
+                    <label className="home-page-form-groupName">
+                        <span className="home-page-form-groupName-text">
+                            Enter Group Name:
+                        </span>
+                        <input
+                            type="text"
+                            name="groupName"
+                            placeholder="The Goated Spenders"
+                            onChange={(e) =>
+                                setGroupDetails((prev) => {
+                                    return {
+                                        ...prev,
+                                        groupName: e.target.value,
+                                    };
+                                })
+                            }
+                            value={groupDetails.groupName}
+                        />
+                    </label>
+                    <label
+                        className="home-page-form-members"
+                        style={{ display: 'flex' }}
+                    >
+                        Enter Members:
+                        <textarea
+                            name="members"
+                            rows="4"
+                            placeholder={`Atharva\nBhavana`}
+                            onChange={(e) =>
+                                setGroupDetails((prev) => {
+                                    return {
+                                        ...prev,
+                                        members: e.target.value,
+                                    };
+                                })
+                            }
+                            value={groupDetails.members}
+                        ></textarea>
+                    </label>
+                    <button
+                        className="home-page-form-button"
+                        type="submit"
+                        disabled={!buttonActive}
+                    >
+                        Submit
+                    </button>
+                </form>
+                {error && <ShowError errorMessage={error} />}
+            </div>
         </>
     );
 }

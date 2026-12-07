@@ -1,6 +1,22 @@
+:root {
+    /* --primary-color:  */
+    --background-color: #eae2b7;
+    --text-line-color: #003049;
+    --error-color: #d62828;
+    --button-color: #fcbf49;
+    --color1: #2a9d8f;
+    --color2: #619b8a;
+    --color3: #a1c181;
+    --input-box-color: #fefae0;
+}
+
 * {
-    background-color: #333;
-    color: #fff;
+    box-sizing: border-box;
+    background-color: var(--background-color);
+    color: var(--text-line-color);
+    margin: 0;
+    padding: 0;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 .balanceTable {
@@ -10,10 +26,56 @@
     th,
     td {
         padding: 0.6em;
-        border: 1px solid #333;
+        border: 1px solid var(--text-line-color);
     }
 }
 
 .active {
     text-decoration: none;
+}
+
+/* Home Page */
+.home-page {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-page-form {
+    display: flex;
+    height: fit-content;
+    width: fit-content;
+    max-width: 500px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border: 2px solid var(--text-line-color);
+
+    .home-page-form-groupName,
+    .home-page-form-members {
+        padding: 5px;
+        margin: 5px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+        border-bottom: 2px dashed var(--text-line-color);
+    }
+
+    button {
+        border: 2px solid coral;
+        padding: 5px;
+        margin: 5px;
+        width: 100%;
+        height: 50px;
+        background-color: var(--button-color);
+        font-weight: bold;
+    }
+}
+
+input,
+textarea {
+    background-color: var(--input-box-color);
+    width: 100%;
 }
