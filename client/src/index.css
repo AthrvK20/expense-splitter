@@ -36,7 +36,6 @@
 
 /* Home Page */
 .home-page {
-    min-height: 80vh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -56,6 +55,7 @@
     align-items: center;
     flex-direction: column;
     border: 2px solid var(--text-line-color);
+    margin: 10px;
 
     .home-page-form-groupName,
     .home-page-form-members {
