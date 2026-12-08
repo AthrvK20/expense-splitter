@@ -79,26 +79,29 @@ export default function Expenses() {
             );
 
             return (
-                <li key={d._id}>
+                <li key={d._id} className="expenses-item">
                     &#8377;{(d.amountPaise / 100).toFixed(2)} was paid by{' '}
                     {d.paidBy} {d.description && `for ${d.description}`} on{' '}
                     {formattedDate}.
-                    <button
-                        onClick={() => {
-                            delExpense(d._id);
-                        }}
-                        disabled={deleteClicked}
-                    >
-                        Delete Expense
-                    </button>
-                    <button
-                        onClick={() => {
-                            setShowFormExpId(d._id);
-                            setErr();
-                        }}
-                    >
-                        Edit Expense
-                    </button>
+                    <div className="expenses-buttons">
+                        <button
+                            className='expenses-buttons-delete'
+                            onClick={() => {
+                                delExpense(d._id);
+                            }}
+                            disabled={deleteClicked}
+                        >
+                            Delete Expense
+                        </button>
+                        <button
+                            onClick={() => {
+                                setShowFormExpId(d._id);
+                                setErr();
+                            }}
+                        >
+                            Edit Expense
+                        </button>
+                    </div>
                     {d._id === showFormExpId && (
                         <ExpenseForm
                             members={members}
@@ -174,29 +177,35 @@ export default function Expenses() {
 
     return (
         <>
-            <h1>Expenses</h1>
+            <div className="expenses">
+                <h2>Expenses: </h2>
 
-            {data.length > 0 && (
-                <label>
-                    Filter by payers:{' '}
-                    <select
-                        name="paidBy"
-                        onChange={setFilter}
-                        value={paidBy ? paidBy : 'all-members'}
-                    >
-                        <option value="all-members">Everyone</option>
-                        {createSortByOptions()}
-                    </select>
-                </label>
-            )}
+                <div className="expenses-filter">
+                    {data.length > 0 && (
+                        <label>
+                            Filter by payers:{' '}
+                            <select
+                                name="paidBy"
+                                onChange={setFilter}
+                                value={paidBy ? paidBy : 'all-members'}
+                            >
+                                <option value="all-members">Everyone</option>
+                                {createSortByOptions()}
+                            </select>
+                        </label>
+                    )}
+                </div>
 
-            {data.length === 0 ? (
-                <p>No Group Expenses To Show</p>
-            ) : visibleExpenses.length > 0 ? (
-                <ul>{getExpenseElements()}</ul>
-            ) : (
-                <p>No Expenses paid by {paidBy}</p>
-            )}
+                <div className="expenses-list">
+                    {data.length === 0 ? (
+                        <p>No Group Expenses To Show</p>
+                    ) : visibleExpenses.length > 0 ? (
+                        <ul>{getExpenseElements()}</ul>
+                    ) : (
+                        <p>No Expenses paid by {paidBy}</p>
+                    )}
+                </div>
+            </div>
         </>
     );
 }

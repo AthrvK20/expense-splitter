@@ -1,3 +1,10 @@
+/* .btn:disabled {
+  background-color: #cccccc;
+  color: #666666;
+  cursor: not-allowed;
+  opacity: 0.65;
+} */
+
 :root {
     /* --primary-color:  */
     --background-color: #eae2b7;
@@ -9,6 +16,9 @@
     --color3: #a1c181;
     --input-box-color: #fefae0;
     --button-border: #ff7f50;
+    --delete-button-border: #d81159;
+    --hover-delete-button: #ff4d6d;
+    --disabled-delete-button: #ffccd5;
 }
 
 * {
@@ -199,5 +209,74 @@
 
     .active {
         border: 2px solid var(--color1);
+    }
+}
+
+/* Expenses */
+.expenses {
+    margin: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--text-line-color);
+    max-width: 810px;
+    width: 97%;
+    min-width: 0;
+
+    button {
+        background-color: var(--color3);
+        border: 2px solid var(--color1);
+        padding: 5px;
+        margin: 2px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: var(--color2);
+    }
+
+    .expenses-buttons-delete {
+        border: 2px solid var(--delete-button-border);
+    }
+
+    .expenses-buttons-delete:hover {
+        background-color: var(--hover-delete-button);
+    }
+
+    .expenses-buttons-delete:disabled {
+        background-color: var(--disabled-delete-button);
+        cursor: not-allowed;
+    }
+
+    .expenses-item {
+        display: flex;
+        flex-direction: column;
+        padding: 2px 10px;
+        margin: 2px 10px;
+    }
+
+    .expenses-buttons {
+        display: inline-block;
+        margin-right: auto;
+    }
+
+    li {
+        border: 1px solid var(--text-line-color);
+    }
+
+    .expenses-list {
+        margin-top: 10px;
+    }
+
+    .expenses-filter {
+        select {
+            background-color: var(--color3);
+            border: 2px solid var(--color1);
+            padding: 5px;
+        }
+
+        option {
+            background-color: var(--color3);
+        }
     }
 }
