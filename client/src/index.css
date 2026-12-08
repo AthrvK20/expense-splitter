@@ -379,3 +379,16 @@ button:disabled {
         }
     }
 }
+
+/* ShowError */
+.show-error {
+    background-color: var(--error-color);
+    border: 2px solid var(--text-line-color);
+    padding: 5px;
+    margin: 5px;
+    
+    h4, p {
+        background-color: var(--error-color);
+        color: var(--input-box-color);
+    }
+}
