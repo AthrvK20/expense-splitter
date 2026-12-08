@@ -59,7 +59,7 @@ export default function ExpenseForm({
             <div className="expense-form">
                 {error && <ShowError errorMessage={error} />}
                 <form onSubmit={handleFormSubmit} onChange={() => setError()}>
-                    <label className='expense-form-paidBy'>
+                    <label className="expense-form-paidBy">
                         Payer:*{' '}
                         <select
                             name="paidBy"
@@ -84,7 +84,7 @@ export default function ExpenseForm({
 
                     <br />
 
-                    <label className='expense-form-amount'>
+                    <label className="expense-form-amount">
                         Amount:* {`\u20B9`}
                         <input
                             type="text"
@@ -107,7 +107,10 @@ export default function ExpenseForm({
 
                     <br />
 
-                    <label style={{ display: 'flex' }} className='expense-form-description'>
+                    <label
+                        style={{ display: 'flex' }}
+                        className="expense-form-description"
+                    >
                         Description:{' '}
                         <textarea
                             name="description"
@@ -127,7 +130,7 @@ export default function ExpenseForm({
 
                     <br />
 
-                    <label className='expense-form-date'>
+                    <label className="expense-form-date">
                         Date:{' '}
                         <input
                             type="date"
@@ -150,13 +153,17 @@ export default function ExpenseForm({
 
                     <br />
 
-                    <button className='expense-form-submit-button' type="submit" disabled={formSubmitClicked}>
+                    <button
+                        className="expense-form-submit-button"
+                        type="submit"
+                        disabled={formSubmitClicked}
+                    >
                         Submit
                     </button>
 
                     {cancelForm && (
                         <button
-                            className='expense-form-cancel-button'
+                            className="expense-form-cancel-button"
                             type="button"
                             onClick={() => {
                                 cancelForm();
