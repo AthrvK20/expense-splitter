@@ -309,6 +309,7 @@
     }
 }
 
+/* Add-Expense */
 .add-expense {
     margin: 10px;
     padding: 10px;
@@ -319,4 +320,41 @@
     width: 97%;
     min-width: 0;
     gap: 5px;
+}
+
+/* Expense Form */
+.expense-form {
+    display: flex;
+    justify-content: center;
+    padding: 5px;
+    margin: 5px;
+
+    form {
+        display: flex;
+        flex-direction: column;
+        border: 2px solid var(--text-line-color);
+        padding: 10px;
+        gap: 5px;
+    }
+
+    input,
+    textarea,
+    select,
+    option {
+        background-color: var(--input-box-color);
+        padding: 4px;
+    }
+
+    .expense-form-submit-button,
+    .expense-form-cancel-button {
+        background-color: var(--button-color);
+        border: 2px solid var(--button-border);
+        padding: 5px;
+        cursor: pointer;
+    }
+
+    .expense-form-submit-button:hover,
+    .expense-form-cancel-button:hover {
+        background-color: var(--button-color);
+    }
 }

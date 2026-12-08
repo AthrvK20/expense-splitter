@@ -56,115 +56,118 @@ export default function ExpenseForm({
 
     return (
         <>
-            {error && <ShowError errorMessage={error} />}
-            <form onSubmit={handleFormSubmit} onChange={() => setError()}>
-                <label>
-                    Payer:*{' '}
-                    <select
-                        name="paidBy"
-                        required
-                        value={formData?.paidBy ?? ''}
-                        title="Select A Member"
-                        onChange={(e) => {
-                            setFormData((prev) => {
-                                return {
-                                    ...prev,
-                                    paidBy: e.target.value,
-                                };
-                            });
-                        }}
-                    >
-                        <option value="" disabled>
-                            Select A Member
-                        </option>
-                        {createPaidByOptions()}
-                    </select>
-                </label>
+            <div className="expense-form">
+                {error && <ShowError errorMessage={error} />}
+                <form onSubmit={handleFormSubmit} onChange={() => setError()}>
+                    <label className='expense-form-paidBy'>
+                        Payer:*{' '}
+                        <select
+                            name="paidBy"
+                            required
+                            value={formData?.paidBy ?? ''}
+                            title="Select A Member"
+                            onChange={(e) => {
+                                setFormData((prev) => {
+                                    return {
+                                        ...prev,
+                                        paidBy: e.target.value,
+                                    };
+                                });
+                            }}
+                        >
+                            <option value="" disabled>
+                                Select A Member
+                            </option>
+                            {createPaidByOptions()}
+                        </select>
+                    </label>
 
-                <br />
+                    <br />
 
-                <label>
-                    Amount:* {`\u20B9`}
-                    <input
-                        type="text"
-                        name="amountPaise"
-                        inputMode="decimal"
-                        pattern="^\d*(\.\d{0,2})?$"
-                        required
-                        value={amountText}
-                        placeholder="123456.78"
-                        onChange={(e) => {
-                            setAmountText(() => {
-                                if (!e.target.value) {
-                                    return '';
-                                }
-                                return e.target.value;
-                            });
-                        }}
-                    />
-                </label>
+                    <label className='expense-form-amount'>
+                        Amount:* {`\u20B9`}
+                        <input
+                            type="text"
+                            name="amountPaise"
+                            inputMode="decimal"
+                            pattern="^\d*(\.\d{0,2})?$"
+                            required
+                            value={amountText}
+                            placeholder="123456.78"
+                            onChange={(e) => {
+                                setAmountText(() => {
+                                    if (!e.target.value) {
+                                        return '';
+                                    }
+                                    return e.target.value;
+                                });
+                            }}
+                        />
+                    </label>
 
-                <br />
+                    <br />
 
-                <label style={{ display: 'flex' }}>
-                    Description:{' '}
-                    <textarea
-                        name="description"
-                        rows="2"
-                        value={formData?.description ?? ''}
-                        placeholder="For Bedroom"
-                        onChange={(e) => {
-                            setFormData((prev) => {
-                                return {
-                                    ...prev,
-                                    description: e.target.value,
-                                };
-                            });
-                        }}
-                    ></textarea>
-                </label>
+                    <label style={{ display: 'flex' }} className='expense-form-description'>
+                        Description:{' '}
+                        <textarea
+                            name="description"
+                            rows="2"
+                            value={formData?.description ?? ''}
+                            placeholder="For Bedroom"
+                            onChange={(e) => {
+                                setFormData((prev) => {
+                                    return {
+                                        ...prev,
+                                        description: e.target.value,
+                                    };
+                                });
+                            }}
+                        ></textarea>
+                    </label>
 
-                <br />
+                    <br />
 
-                <label>
-                    Date:{' '}
-                    <input
-                        type="date"
-                        name="date"
-                        value={formData?.date ?? ''}
-                        onChange={(e) => {
-                            setFormData((prev) => {
-                                if (!e.target.value) {
-                                    const { date, ...rest } = prev;
-                                    return rest;
-                                }
-                                return {
-                                    ...prev,
-                                    date: e.target.value,
-                                };
-                            });
-                        }}
-                    />
-                </label>
+                    <label className='expense-form-date'>
+                        Date:{' '}
+                        <input
+                            type="date"
+                            name="date"
+                            value={formData?.date ?? ''}
+                            onChange={(e) => {
+                                setFormData((prev) => {
+                                    if (!e.target.value) {
+                                        const { date, ...rest } = prev;
+                                        return rest;
+                                    }
+                                    return {
+                                        ...prev,
+                                        date: e.target.value,
+                                    };
+                                });
+                            }}
+                        />
+                    </label>
 
-                <br />
+                    <br />
 
-                <button type="submit" disabled={formSubmitClicked}>
-                    Submit
-                </button>
-
-                {cancelForm && (
-                    <button
-                        type="button"
-                        onClick={() => {
-                            cancelForm();
-                            setError();
-                        }}
-                    >
-                        Cancel
+                    <button className='expense-form-submit-button' type="submit" disabled={formSubmitClicked}>
+                        Submit
                     </button>
-                )}
-            </form>
+
+                    {cancelForm && (
+                        <button
+                            className='expense-form-cancel-button'
+                            type="button"
+                            onClick={() => {
+                                cancelForm();
+                                setError();
+                            }}
+                        >
+                            Cancel
+                        </button>
+                    )}
+                </form>
+            </div>
         </>
     );
 }
