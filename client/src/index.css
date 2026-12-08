@@ -30,17 +30,6 @@
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
-.balanceTable {
-    margin: 10px auto;
-    border-collapse: collapse;
-
-    th,
-    td {
-        padding: 0.6em;
-        border: 1px solid var(--text-line-color);
-    }
-}
-
 /* Home Page */
 .home-page {
     display: flex;
@@ -278,5 +267,44 @@
         option {
             background-color: var(--color3);
         }
+    }
+}
+
+/* Balances */
+.balances {
+    margin: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--text-line-color);
+    max-width: 810px;
+    width: 97%;
+    min-width: 0;
+
+    .balances-td {
+        text-align: right;
+    }
+
+    .balances-table-div {
+        overflow-x: auto;
+    }
+
+    .balances-table {
+        margin: 10px auto;
+        border-collapse: collapse;
+
+        th,
+        td {
+            padding: 0.6em;
+            border: 1px solid var(--text-line-color);
+        }
+    }
+
+    .red {
+        color: var(--delete-button-border);
+    }
+
+    .green {
+        color: var(--color1);
     }
 }

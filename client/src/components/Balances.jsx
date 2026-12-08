@@ -13,9 +13,9 @@ export default function Balances() {
             return (
                 <tr key={d.member}>
                     <td>{d.member}</td>
-                    <td>{`\u20B9${(d.paid / 100).toFixed(2)}`}</td>
-                    <td>{`\u20B9${(d.share / 100).toFixed(2)}`}</td>
-                    <td>
+                    <td className={`balances-td ${d.balance > 0 ? 'red' : 'green'}`}>{`\u20B9${(d.paid / 100).toFixed(2)}`}</td>
+                    <td className={`balances-td ${d.balance > 0 ? 'red' : 'green'}`}>{`\u20B9${(d.share / 100).toFixed(2)}`}</td>
+                    <td className={`balances-td ${d.balance > 0 ? 'red' : 'green'}`}>
                         {d.balance > 0
                             ? `Owed \u20B9${Math.abs(d.balance / 100).toFixed(2)}`
                             : d.balance === 0
@@ -47,19 +47,21 @@ export default function Balances() {
 
     return (
         <>
-            <h1>Balances</h1>
-            <div>
-                <table className="balanceTable">
-                    <thead>
-                        <tr>
-                            <th>Member</th>
-                            <th>Amount Spent</th>
-                            <th>Share</th>
-                            <th>Balance</th>
-                        </tr>
-                    </thead>
-                    <tbody>{getBalancesTable()}</tbody>
-                </table>
+            <div className="balances">
+                <h2>Balances: </h2>
+                <div className='balances-table-div'>
+                    <table className="balances-table">
+                        <thead>
+                            <tr>
+                                <th>Member</th>
+                                <th>Amount Spent</th>
+                                <th>Share</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>{getBalancesTable()}</tbody>
+                    </table>
+                </div>
             </div>
         </>
     );
