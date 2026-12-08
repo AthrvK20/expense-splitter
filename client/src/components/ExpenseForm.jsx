@@ -57,10 +57,10 @@ export default function ExpenseForm({
     return (
         <>
             <div className="expense-form">
-                {error && <ShowError errorMessage={error} />}
+                <div className='expense-form-error'>{error && <ShowError errorMessage={error} />}</div>
                 <form onSubmit={handleFormSubmit} onChange={() => setError()}>
                     <label className="expense-form-paidBy">
-                        Payer:*{' '}
+                        <p>Payer:* </p>
                         <select
                             name="paidBy"
                             required
@@ -85,24 +85,27 @@ export default function ExpenseForm({
                     <br />
 
                     <label className="expense-form-amount">
-                        Amount:* {`\u20B9`}
-                        <input
-                            type="text"
-                            name="amountPaise"
-                            inputMode="decimal"
-                            pattern="^\d*(\.\d{0,2})?$"
-                            required
-                            value={amountText}
-                            placeholder="123456.78"
-                            onChange={(e) => {
-                                setAmountText(() => {
-                                    if (!e.target.value) {
-                                        return '';
-                                    }
-                                    return e.target.value;
-                                });
-                            }}
-                        />
+                        <p>Amount:* </p>
+                        <span>
+                            {`\u20B9`}
+                            <input
+                                type="text"
+                                name="amountPaise"
+                                inputMode="decimal"
+                                pattern="^\d*(\.\d{0,2})?$"
+                                required
+                                value={amountText}
+                                placeholder="123456.78"
+                                onChange={(e) => {
+                                    setAmountText(() => {
+                                        if (!e.target.value) {
+                                            return '';
+                                        }
+                                        return e.target.value;
+                                    });
+                                }}
+                            />
+                        </span>
                     </label>
 
                     <br />
@@ -111,7 +114,7 @@ export default function ExpenseForm({
                         style={{ display: 'flex' }}
                         className="expense-form-description"
                     >
-                        Description:{' '}
+                        <p>Description: </p>
                         <textarea
                             name="description"
                             rows="2"
@@ -131,7 +134,7 @@ export default function ExpenseForm({
                     <br />
 
                     <label className="expense-form-date">
-                        Date:{' '}
+                        <p>Date: </p>
                         <input
                             type="date"
                             name="date"
