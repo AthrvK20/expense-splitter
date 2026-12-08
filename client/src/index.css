@@ -32,6 +32,7 @@ button:disabled {
 /* Home Page */
 .home-page {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 
@@ -133,6 +134,11 @@ button:disabled {
     justify-content: center;
     flex-direction: column;
     align-items: center;
+}
+
+.group-page-non-group {
+    display: flex;
+    justify-content: center;
 }
 
 .group-page-header {
@@ -386,6 +392,7 @@ button:disabled {
     border: 2px solid var(--text-line-color);
     padding: 5px;
     margin: 5px;
+    width: 500px;
     
     h4, p {
         background-color: var(--error-color);

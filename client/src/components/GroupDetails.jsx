@@ -48,7 +48,11 @@ export default function GroupDetails() {
     }
 
     if (pageLoaded && !group) {
-        return <ShowError errorMessage={error} />;
+        return (
+            <div className="group-page-non-group">
+                <ShowError errorMessage={error} />
+            </div>
+        );
     }
 
     return (
@@ -73,12 +77,24 @@ export default function GroupDetails() {
                     </div>
                 </div>
 
-                <div className='group-page-navlinks'>
-                    <NavLink className='group-page-navigation-link' to={`/g/${groupId}`} end>
+                <div className="group-page-navlinks">
+                    <NavLink
+                        className="group-page-navigation-link"
+                        to={`/g/${groupId}`}
+                        end
+                    >
                         Expenses
                     </NavLink>
-                    <NavLink className='group-page-navigation-link' to={`/g/${groupId}/balances`}>Balances</NavLink>
-                    <NavLink className='group-page-navigation-link' to={`/g/${groupId}/add-expense`}>
+                    <NavLink
+                        className="group-page-navigation-link"
+                        to={`/g/${groupId}/balances`}
+                    >
+                        Balances
+                    </NavLink>
+                    <NavLink
+                        className="group-page-navigation-link"
+                        to={`/g/${groupId}/add-expense`}
+                    >
                         Add Expense
                     </NavLink>
                 </div>
