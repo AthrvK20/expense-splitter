@@ -393,9 +393,25 @@ button:disabled {
     padding: 5px;
     margin: 5px;
     width: 500px;
-    
-    h4, p {
+
+    h4,
+    p {
         background-color: var(--error-color);
         color: var(--input-box-color);
+    }
+}
+
+/* Not Found Page */
+.not-found-page {
+    display: flex;
+    justify-content: center;
+    margin: 20px;
+    padding: 10px;
+
+    h1 {
+        width: fit-content;
+        border: 2px solid var(--error-color);
+        margin: 10px;
+        padding: 10px;
     }
 }
