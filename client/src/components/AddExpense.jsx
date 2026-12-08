@@ -29,7 +29,7 @@ export default function AddExpense() {
     return (
         <>
             <div className="add-expense">
-                <h1>Add Expense</h1>
+                <h2>Add Expense: </h2>
                 <ExpenseForm
                     members={members}
                     errorObj={{ error, setError }}
