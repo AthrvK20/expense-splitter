@@ -53,25 +53,35 @@ export default function GroupDetails() {
 
     return (
         <>
-            <div>
-                <h1>This is Groups Page</h1>
-                <p>
-                    Your Group Id: {groupId}{' '}
-                    {
-                        <CopyButton
-                            textToCopy={`${window.location.origin}/g/${groupId}`}
-                        />
-                    }
-                </p>
-                <p>Your Group Name: {group.groupName}</p>
-            </div>
+            <div className='group-page'>
+                <div className="group-page-header">
+                    <h1>Groups Page</h1>
+                    <div className="group-page-header-groupId">
+                        <p>
+                            <b>Your Group Id: </b> {groupId}{' '}
+                        </p>
+                        {
+                            <CopyButton
+                                textToCopy={`${window.location.origin}/g/${groupId}`}
+                            />
+                        }
+                    </div>
+                    <div className="group-page-header-groupName">
+                        <p>
+                            <b>Your Group Name: </b> {group.groupName}
+                        </p>
+                    </div>
+                </div>
 
-            <div>
-                <NavLink to={`/g/${groupId}`} end>
-                    Expenses
-                </NavLink>
-                <NavLink to={`/g/${groupId}/balances`}>Balances</NavLink>
-                <NavLink to={`/g/${groupId}/add-expense`}>Add Expense</NavLink>
+                <div>
+                    <NavLink to={`/g/${groupId}`} end>
+                        Expenses
+                    </NavLink>
+                    <NavLink to={`/g/${groupId}/balances`}>Balances</NavLink>
+                    <NavLink to={`/g/${groupId}/add-expense`}>
+                        Add Expense
+                    </NavLink>
+                </div>
             </div>
 
             <Outlet context={{ groupId: groupId, members: group.members }} />
