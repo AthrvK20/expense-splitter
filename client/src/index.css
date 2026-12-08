@@ -309,7 +309,7 @@
     }
 }
 
-.add-expense-form {
+.add-expense {
     margin: 10px;
     padding: 10px;
     display: flex;
@@ -318,4 +318,5 @@
     max-width: 810px;
     width: 97%;
     min-width: 0;
+    gap: 5px;
 }

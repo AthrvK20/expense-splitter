@@ -28,7 +28,7 @@ export default function AddExpense() {
 
     return (
         <>
-            <div className="add-expense-form">
+            <div className="add-expense">
                 <h1>Add Expense</h1>
                 <ExpenseForm
                     members={members}
