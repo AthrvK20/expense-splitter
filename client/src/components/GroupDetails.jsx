@@ -53,7 +53,7 @@ export default function GroupDetails() {
 
     return (
         <>
-            <div className='group-page'>
+            <div className="group-page">
                 <div className="group-page-header">
                     <h1>Groups Page</h1>
                     <div className="group-page-header-groupId">
@@ -73,18 +73,20 @@ export default function GroupDetails() {
                     </div>
                 </div>
 
-                <div>
-                    <NavLink to={`/g/${groupId}`} end>
+                <div className='group-page-navlinks'>
+                    <NavLink className='group-page-navigation-link' to={`/g/${groupId}`} end>
                         Expenses
                     </NavLink>
-                    <NavLink to={`/g/${groupId}/balances`}>Balances</NavLink>
-                    <NavLink to={`/g/${groupId}/add-expense`}>
+                    <NavLink className='group-page-navigation-link' to={`/g/${groupId}/balances`}>Balances</NavLink>
+                    <NavLink className='group-page-navigation-link' to={`/g/${groupId}/add-expense`}>
                         Add Expense
                     </NavLink>
                 </div>
-            </div>
 
-            <Outlet context={{ groupId: groupId, members: group.members }} />
+                <Outlet
+                    context={{ groupId: groupId, members: group.members }}
+                />
+            </div>
         </>
     );
 }
