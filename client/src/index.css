@@ -8,6 +8,7 @@
     --color2: #619b8a;
     --color3: #a1c181;
     --input-box-color: #fefae0;
+    --button-border: #ff7f50;
 }
 
 * {
@@ -40,7 +41,8 @@
     justify-content: center;
     align-items: center;
 
-    input, textarea {
+    input,
+    textarea {
         background-color: var(--input-box-color);
         width: 100%;
     }
@@ -55,7 +57,7 @@
     align-items: center;
     flex-direction: column;
     border: 2px solid var(--text-line-color);
-    margin: 10px;
+    margin: 50px 10px 10px 10px;
 
     .home-page-form-groupName,
     .home-page-form-members {
@@ -69,7 +71,7 @@
     }
 
     button {
-        border: 2px solid coral;
+        border: 2px solid var(--button-border);
         padding: 5px;
         margin: 5px;
         width: 98%;
@@ -84,7 +86,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
     flex-direction: column;
 
     form {
@@ -113,7 +114,7 @@
     }
 
     button {
-        border: 2px solid coral;
+        border: 2px solid var(--button-border);
         margin: 5px;
         min-width: 150px;
         height: 45px;
