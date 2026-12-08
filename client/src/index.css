@@ -308,3 +308,14 @@
         color: var(--color1);
     }
 }
+
+.add-expense-form {
+    margin: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--text-line-color);
+    max-width: 810px;
+    width: 97%;
+    min-width: 0;
+}

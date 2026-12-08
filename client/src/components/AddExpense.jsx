@@ -28,16 +28,18 @@ export default function AddExpense() {
 
     return (
         <>
-            <h1>Add Expense</h1>
-            <ExpenseForm
-                members={members}
-                errorObj={{ error, setError }}                
-                formSubmitClickedObj={{
-                    formSubmitClicked,
-                    setFormSubmitClicked,
-                }}
-                submitFunc={uploadExpense}
-            />
+            <div className="add-expense-form">
+                <h1>Add Expense</h1>
+                <ExpenseForm
+                    members={members}
+                    errorObj={{ error, setError }}
+                    formSubmitClickedObj={{
+                        formSubmitClicked,
+                        setFormSubmitClicked,
+                    }}
+                    submitFunc={uploadExpense}
+                />
+            </div>
         </>
     );
 }
